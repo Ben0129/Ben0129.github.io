@@ -22,6 +22,15 @@
 .price.hot{border:2px solid var(--chem)}
 .note{background:var(--chem-soft);border-radius:10px;padding:16px 20px;font-size:16px;margin-top:22px}
 .alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.review{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--chem);color:#fff;border-radius:14px;padding:clamp(24px,4vw,44px)}
+.review .lead{color:rgba(255,255,255,.88)}
+.review .kicker{color:#bfe6ec}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stats div{background:rgba(255,255,255,.12);border-radius:10px;padding:14px 16px}
+.stats b{display:block;font-size:30px;line-height:1.1}
+.stats span{font-size:14px;color:rgba(255,255,255,.85)}
+.btn.light{background:#fff;color:var(--chem);border-color:#fff}
+@media (max-width:760px){.review{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -36,9 +45,29 @@
   <p class="lead">依 108 課綱部定必修化學編寫的講義與分級題庫。每一題都有詳解，從觀念題到跨章節的素養題，陪你一步步把分數穩下來。</p>
   <p style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap">
     <a class="btn chem" href="#bank">看題庫方案</a>
+    <a class="btn" href="#review">免費線上複習</a>
     <a class="btn" href="#units">教材單元</a>
   </p>
 </div></div>
+
+<section id="review" style="padding-bottom:0"><div class="wrap">
+  <div class="review">
+    <div>
+      <span class="kicker">免費線上複習</span>
+      <h2>學測自然科統整複習網站</h2>
+      <p class="lead">依 108 課綱必修物理、化學、生物、地球科學編寫，附跨科統整與探究實作。先讀知識庫建立觀念，再分科刷題，最後用跨科模擬試題檢驗；答錯可直接跳回相關知識點。</p>
+      <p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn light" href="https://ben0129.github.io/chemistry-concept-verifier/" target="_blank" rel="noopener">開始複習 ↗</a>
+      </p>
+    </div>
+    <div class="stats">
+      <div><b>28</b><span>知識庫單元</span></div>
+      <div><b>125</b><span>觀念主題</span></div>
+      <div><b>605</b><span>選擇題</span></div>
+      <div><b>59</b><span>混合題組</span></div>
+    </div>
+  </div>
+</div></section>
 
 <section id="units"><div class="wrap">
   <span class="kicker" style="color:var(--chem)">教材單元</span>
