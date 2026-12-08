@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>化學教學｜Ben 的教室與書房</title>
+<meta name="description" content="學測化學教材與易／中／難分級題庫，依 108 課綱部定必修化學編寫。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+.hero{padding:80px 0 56px;background:
+ repeating-linear-gradient(0deg,transparent 0 31px,rgba(29,34,48,.05) 31px 32px),
+ repeating-linear-gradient(90deg,transparent 0 31px,rgba(29,34,48,.05) 31px 32px)}
+.hero .kicker{color:var(--chem)}
+.units{counter-reset:u}
+.units .card{position:relative;padding-left:64px}
+.units .card::before{counter-increment:u;content:counter(u,decimal-leading-zero);position:absolute;left:22px;top:20px;font-weight:900;color:var(--chem);font-size:20px}
+.price{display:flex;flex-direction:column;gap:6px}
+.price .amt{font-size:28px;font-weight:900}
+.price ul{margin:6px 0 16px;padding-left:1.2em;color:#4a5164;font-size:16px}
+.price.hot{border:2px solid var(--chem)}
+.note{background:var(--chem-soft);border-radius:10px;padding:16px 20px;font-size:16px;margin-top:22px}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="seal">墨</span><span class="name">Ben 的教室與書房</span></a>
+  <nav><a href="index.html" aria-current="page">化學教學</a><a href="../novel/index.html">小說世界</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="kicker">CHEMISTRY・學測化學</span>
+  <h1>把化學觀念<br>講清楚，練到位。</h1>
+  <p class="lead">依 108 課綱部定必修化學編寫的講義與分級題庫。每一題都有詳解，從觀念題到跨章節的素養題，陪你一步步把分數穩下來。</p>
+  <p style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap">
+    <a class="btn chem" href="#bank">看題庫方案</a>
+    <a class="btn" href="#units">教材單元</a>
+  </p>
+</div></div>
+
+<section id="units"><div class="wrap">
+  <span class="kicker" style="color:var(--chem)">教材單元</span>
+  <h2>必修化學，一章一章拆解</h2>
+  <p class="lead">每章包含觀念講義、重點整理，以及易／中／難三級練習題。</p>
+  <div class="grid units" style="margin-top:28px">
+    <div class="card"><h3>物質的組成與特性</h3><p>純物質與混合物、分離方法、元素與化合物。</p></div>
+    <div class="card"><h3>原子結構與週期表</h3><p>原子模型演進、電子組態、週期性質。</p></div>
+    <div class="card"><h3>化學鍵與分子結構</h3><p>離子鍵、共價鍵、金屬鍵與物質性質。</p></div>
+    <div class="card"><h3>化學反應與計量</h3><p>莫耳、化學式、反應式平衡與計量計算。</p></div>
+    <div class="card"><h3>水溶液與酸鹼</h3><p>濃度表示法、酸鹼定義、pH 與中和。</p></div>
+    <div class="card"><h3>氧化還原</h3><p>氧化數、氧化還原反應、電池與電解。</p></div>
+    <div class="card"><h3>有機化合物</h3><p>常見官能基、命名與生活中的有機物。</p></div>
+    <div class="card"><h3>化學與能源、環境</h3><p>反應熱、能源議題、綠色化學與素養題。</p></div>
+  </div>
+</div></section>
+
+<section id="bank" class="alt"><div class="wrap">
+  <span class="kicker" style="color:var(--chem)">分級題庫</span>
+  <h2>給校外考生的練習題庫</h2>
+  <p class="lead">題目依難度分成易、中、難三級，附教師級完整詳解，可列印成 B4 考卷使用。</p>
+  <div class="grid" style="margin-top:28px">
+    <div class="card price">
+      <span class="tag">免費</span>
+      <h3>試閱樣卷</h3>
+      <div class="amt">NT$ 0</div>
+      <ul><li>單章節樣卷一份</li><li>含完整詳解</li><li>先試做再決定</li></ul>
+      <a class="btn" href="#" aria-disabled="true" title="即將開放">即將開放</a>
+    </div>
+    <div class="card price hot">
+      <span class="tag">推薦</span>
+      <h3>單章節題庫</h3>
+      <div class="amt">NT$ —</div>
+      <ul><li>單一章節易／中／難三級</li><li>學生版考卷＋詳解版</li><li>購買後立即下載</li></ul>
+      <a class="btn chem" href="#" aria-disabled="true" title="購買連結準備中">購買連結準備中</a>
+    </div>
+    <div class="card price">
+      <span class="tag">完整</span>
+      <h3>全冊題庫</h3>
+      <div class="amt">NT$ —</div>
+      <ul><li>必修化學全章節</li><li>跨章節素養題組</li><li>後續更新免費下載</li></ul>
+      <a class="btn" href="#" aria-disabled="true" title="購買連結準備中">購買連結準備中</a>
+    </div>
+  </div>
+  <p class="note">題庫正在整理中，開放購買後會在這裡更新連結。我的在校學生請直接在課堂上向我索取，不需要購買。</p>
+</div></section>
+
+<section><div class="wrap">
+  <span class="kicker" style="color:var(--chem)">關於老師</span>
+  <h2>我是 Ben</h2>
+  <p class="lead">高中化學老師，也寫小說。相信化學不是背出來的，而是看懂「為什麼」之後自然記住的。這裡的教材都來自我在課堂上實際教過、修過的內容。</p>
+</div></section>
+
+<footer><div class="wrap">© <span id="y"></span> Ben・化學教學｜<a href="../novel/index.html">也來看看我的小說 →</a></div></footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear();document.querySelectorAll('[aria-disabled="true"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()))</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ben｜化學教室 × 小說書房</title>
+<meta name="claude:search" content="個人入口網站首頁，畫面左右分成兩扇門：淺色方格紙風的化學教學，與墨藍水墨山影的小說世界。點選進入學測化學教材與題庫方案頁，或小說作品與史詩開場播放器。像是一個老師兼作家的作品集網站。">
+<meta name="description" content="Ben 的個人入口網站：學測化學教材與題庫，以及筆名「默默是墨的磨」的小說世界。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:var(--deep)}
+.gates{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.gate{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(28px,6vw,72px);text-decoration:none;overflow:hidden;isolation:isolate}
+.gate::before{content:"";position:absolute;inset:0;z-index:-1;transition:transform 1.2s ease}
+.gate:hover::before{transform:scale(1.05)}
+.g-chem{background:var(--paper);color:var(--text)}
+.g-chem::before{background:
+ radial-gradient(circle at 78% 22%,rgba(31,122,140,.16) 0 120px,transparent 121px),
+ radial-gradient(circle at 62% 34%,rgba(31,122,140,.10) 0 60px,transparent 61px),
+ repeating-linear-gradient(0deg,transparent 0 31px,rgba(29,34,48,.05) 31px 32px),
+ repeating-linear-gradient(90deg,transparent 0 31px,rgba(29,34,48,.05) 31px 32px)}
+.g-novel{background:var(--ink);color:#e6e8ee}
+.g-novel::before{background:radial-gradient(120% 80% at 40% 10%,#1c2546 0%,var(--ink) 55%,var(--deep) 100%)}
+.gate svg{position:absolute;z-index:-1;opacity:.9}
+.g-chem svg{right:8%;top:10%;width:min(320px,48%)}
+.g-novel svg{left:0;right:0;bottom:30%;width:100%}
+.gate small{letter-spacing:.35em;font-size:14px;opacity:.7}
+.gate h2{font-size:clamp(36px,5.5vw,64px);margin:.15em 0 .25em}
+.gate p{max-width:24em;margin:0 0 26px;opacity:.85}
+.gate .btn{align-self:flex-start}
+.g-chem .btn{background:var(--chem);color:#fff;border-color:var(--chem)}
+.g-novel .btn{background:var(--seal);border-color:var(--seal);color:#fff}
+.who{position:absolute;top:22px;left:50%;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:10px;padding:8px 18px;border-radius:999px;background:rgba(246,243,236,.92);color:var(--text);font-weight:900;letter-spacing:.1em;white-space:nowrap;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+@media (max-width:760px){.gates{grid-template-columns:1fr}.gate{min-height:62vh;padding-top:90px}.who{position:fixed}}
+@media (prefers-reduced-motion:reduce){.gate::before{transition:none}}
+</style>
+</head>
+<body>
+<div class="who"><span class="seal">墨</span>Ben 的教室與書房</div>
+<main class="gates">
+  <a class="gate g-chem" href="chem/index.html">
+    <svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#1f7a8c" stroke-width="3">
+      <polygon points="100,30 160,65 160,135 100,170 40,135 40,65" opacity=".55"/>
+      <line x1="52" y1="72" x2="100" y2="44" opacity=".35"/><line x1="148" y1="128" x2="100" y2="156" opacity=".35"/><line x1="52" y1="128" x2="52" y2="72" opacity=".35"/>
+      <line x1="100" y1="30" x2="100" y2="2" opacity=".4"/>
+      <text x="100" y="112" text-anchor="middle" font-size="26" fill="#1f7a8c" stroke="none" opacity=".5" font-family="serif">C₆H₆</text>
+    </svg>
+    <small>CHEMISTRY</small>
+    <h2>化學教學</h2>
+    <p>學測化學教材與分級題庫：把觀念講清楚，把題目練到位。</p>
+    <span class="btn">走進教室 →</span>
+  </a>
+  <a class="gate g-novel" href="novel/index.html">
+    <svg viewBox="0 0 800 260" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 200 L90 120 L170 170 L260 70 L360 160 L450 100 L540 175 L640 90 L730 150 L800 120 L800 260 L0 260Z" fill="#141b33" opacity=".8"/>
+      <path d="M0 230 L120 170 L230 215 L340 150 L470 220 L590 160 L700 210 L800 180 L800 260 L0 260Z" fill="#0a0f1f"/>
+    </svg>
+    <small>FICTION</small>
+    <h2>小說世界</h2>
+    <p>筆名「默默是墨的磨」。《孤島》《薛丁格的貓不會祈禱》……那些在沉默裡發聲的故事。</p>
+    <span class="btn">翻開書頁 →</span>
+  </a>
+</main>
+</body>
+</html>

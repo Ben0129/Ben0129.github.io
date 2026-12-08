@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>世界觀開場播放器｜默默是墨的磨</title>
+<meta name="claude:search" content="把小說世界觀設定稿播放成電影般的開場序幕：一幕幕水墨風的背景、逐字暈開的旁白、勢力、地圖與年表，最後落在書名。可以貼上自己的設定文字，立即重新播放。像是奇幻作品的序章動畫或世界觀介紹影片。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 沉靜、莊重，像說書人在黑暗中開口
+   IDEA: 一卷在夜裡展開的水墨長卷，字如墨滴落在宣紙上暈開
+   PICTURE: 每一幕一張層疊水墨山海（遠景模糊、近景濃墨），緩慢推近
+   COLOUR and TYPE: 墨藍 #0b1020 為底，霧銀文字，朱砂印 #c8352a 為唯一點色；Noto Serif TC
+   LAYOUT: 全螢幕舞台，文字置中偏下，控制列沉在底部，設定編輯器從右側滑出 */
+:root{color-scheme:dark;--bg:#0b1020;--ink:#e6e8ee;--mist:#9aa3b8;--seal:#c8352a;--deep:#060912}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Serif TC","Songti TC","PMingLiU",serif;overflow:hidden}
+button,textarea{font:inherit;color:inherit}
+#stage{position:fixed;inset:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#18203a 0%,var(--bg) 55%,var(--deep) 100%)}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.scene.on{opacity:1}
+.bg{position:absolute;inset:-4%;width:108%;height:108%}
+.scene.on .bg{animation:push 18s ease-out forwards}
+@keyframes push{from{transform:scale(1) translateY(0)}to{transform:scale(1.07) translateY(-1.5%)}}
+.sky{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 20%,var(--sky,#18203a) 0%,var(--bg) 58%,var(--deep) 100%)}
+.wx{position:absolute;inset:0;pointer-events:none}
+.snow circle{animation:fall linear infinite}@keyframes fall{from{transform:translateY(-40px)}to{transform:translateY(960px)}}
+.rain line{animation:pour linear infinite}@keyframes pour{from{transform:translate(0,-120px)}to{transform:translate(-60px,960px)}}
+.fog ellipse{animation:drift 22s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(160px)}}
+.veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,18,.15) 0%,rgba(6,9,18,.1) 40%,rgba(6,9,18,.82) 100%)}
+.txt{position:absolute;left:50%;bottom:clamp(96px,16vh,170px);transform:translateX(-50%);width:min(860px,90vw);text-align:center}
+.kick{display:inline-flex;align-items:center;gap:12px;color:var(--mist);font-size:15px;margin-bottom:10px}
+.seal{display:inline-grid;place-items:center;width:30px;height:30px;background:var(--seal);color:#fff;font-weight:900;font-size:16px;border-radius:3px;box-shadow:0 0 0 2px rgba(200,53,42,.25)}
+h2{margin:0 0 18px;font-size:clamp(32px,5.2vw,52px);line-height:1.1;font-weight:900;letter-spacing:.08em;text-wrap:balance}
+.line{margin:0 0 6px;font-size:clamp(17px,2.1vw,21px);color:#d6dae4;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.ch{display:inline-block;opacity:0}
+.scene.on .ch{animation:ink 1.1s ease-out forwards}
+@keyframes ink{0%{opacity:0;filter:blur(9px);transform:translateY(.25em) scale(1.15)}60%{opacity:1}100%{opacity:1;filter:blur(0);transform:none}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;text-align:start;margin-top:6px}
+.card{background:rgba(10,15,30,.62);border:1px solid rgba(154,163,184,.22);border-radius:6px;padding:14px 16px;backdrop-filter:blur(4px);opacity:0}
+.card b{display:flex;align-items:center;gap:10px;font-size:19px;margin-bottom:4px}
+.card p{margin:0;font-size:15px;color:var(--mist);line-height:1.6}
+.scene.on .card{animation:rise 1.2s ease-out forwards}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.tl{display:flex;gap:0;margin-top:10px;text-align:start;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:linear-gradient(90deg,transparent,var(--mist),transparent)}
+.ev{flex:1;padding:26px 8px 0;position:relative;opacity:0}
+.ev::before{content:"";position:absolute;top:4px;left:8px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.ev.hot::before{background:var(--seal);border-color:var(--seal)}
+.ev b{display:block;font-size:16px;white-space:nowrap}
+.ev span{font-size:14px;color:var(--mist);line-height:1.55;display:block}
+.scene.on .ev{animation:rise 1s ease-out forwards}
+.map .txt{bottom:clamp(90px,12vh,130px)}
+.mlab{opacity:0}.scene.on .mlab{animation:rise 1s ease-out forwards}
+.route{stroke-dasharray:6 8;stroke-dashoffset:600}.scene.on .route{animation:draw 7s 1s linear forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.end .txt{bottom:auto;top:50%;transform:translate(-50%,-50%)}
+.end h2{font-size:clamp(44px,9vw,96px);letter-spacing:.2em;margin-bottom:8px}
+.end .sub{color:var(--mist);font-size:17px;letter-spacing:.3em}
+.end .seal{width:46px;height:46px;font-size:24px;margin-top:22px}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;padding:10px max(16px,3vw) 14px;background:linear-gradient(0deg,rgba(6,9,18,.9),transparent);z-index:5}
+.b{min-width:44px;height:44px;padding:0 12px;border:1px solid rgba(154,163,184,.3);background:rgba(11,16,32,.6);border-radius:22px;cursor:pointer;font-size:15px}
+.b:hover{border-color:var(--ink)}.b:focus-visible,textarea:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+#dots{flex:1;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.dot{width:26px;height:44px;border:0;background:none;cursor:pointer;padding:0;position:relative}
+.dot::after{content:"";position:absolute;left:3px;right:3px;top:21px;height:3px;border-radius:2px;background:rgba(154,163,184,.35)}
+.dot.cur::after{background:var(--seal)}
+#gate{position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:radial-gradient(80% 70% at 50% 45%,#141b33,var(--deep));text-align:center;padding:24px}
+#gate h1{font-size:clamp(34px,6vw,56px);font-weight:900;letter-spacing:.2em;margin:0 0 10px}
+#gate p{color:var(--mist);margin:0 0 26px}
+#gate .b{height:52px;padding:0 30px;font-size:18px;background:var(--seal);border-color:var(--seal);color:#fff}
+#gate small{display:block;margin-top:18px;color:var(--mist);font-size:13px}
+#ed{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);z-index:9;background:#0e1428;border-left:1px solid rgba(154,163,184,.25);padding:20px;display:flex;flex-direction:column;gap:12px;transform:translateX(105%);transition:transform .35s ease}
+#ed.open{transform:none}
+#ed h3{margin:0;font-size:20px}
+#ed p{margin:0;font-size:14px;color:var(--mist);line-height:1.6}
+#src{flex:1;width:100%;background:#080c18;border:1px solid rgba(154,163,184,.3);border-radius:6px;padding:12px;font-size:16px;line-height:1.6;resize:none}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.ai{background:var(--seal)!important;border-color:var(--seal)!important;color:#fff}
+.b:disabled{opacity:.5;cursor:wait}
+#msg{font-size:14px;color:var(--mist);min-height:1.4em}
+@media(max-width:700px){
+ .tl{flex-direction:column;gap:6px}.tl::before{left:13px;right:auto;top:0;bottom:0;width:1px;height:auto;background:linear-gradient(180deg,transparent,var(--mist),transparent)}
+ .ev{padding:0 0 0 34px}.ev::before{top:6px;left:8px}
+ .txt{bottom:84px}.cards{gap:8px}.card{padding:10px 12px}.card p{font-size:14px}
+ .hide-s{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .wx *{animation:none!important}
+ .scene{transition:none}.scene.on .bg,.scene.on .ch,.scene.on .card,.scene.on .ev,.scene.on .mlab,.scene.on .route{animation:none;opacity:1;filter:none;transform:none;stroke-dashoffset:0}
+ .ch,.card,.ev,.mlab{opacity:1}
+}
+</style>
+</head>
+<body>
+<div id="gate"><div>
+<h1 id="gTitle">雲蝕紀元</h1>
+<p>一份設定稿，以序幕的方式播放</p>
+<button class="b" id="go">開始播放</button>
+<small>空白鍵暫停・左右鍵切換・右下角「編輯設定」可貼上你自己的設定稿，AI 會自動分幕</small>
+<small>目前內容是示範用的虛構世界</small>
+</div></div>
+<a href="../index.html" style="position:fixed;top:14px;left:16px;z-index:9;color:#9aa3b8;text-decoration:none;font-size:14px;background:rgba(11,16,32,.6);border:1px solid rgba(154,163,184,.3);border-radius:18px;padding:6px 14px">‹ 回小說世界</a>
+<div id="stage" aria-live="polite"></div>
+<div id="bar">
+<button class="b" id="prev" aria-label="上一幕">‹</button>
+<button class="b" id="play" aria-label="暫停">❚❚</button>
+<button class="b" id="next" aria-label="下一幕">›</button>
+<div id="dots"></div>
+<button class="b" id="full"><span class="hide-s">全螢幕</span><span aria-hidden="true">⤢</span></button>
+<button class="b" id="edit">編輯設定</button>
+</div>
+<aside id="ed" aria-label="設定編輯器">
+<h3>貼上你的設定稿</h3>
+<p><b>最快：</b>直接貼上整份原始設定稿（不用整理格式），按「AI 自動整理」，它會分幕並挑好場景、色調與天氣，結果會留在這裡讓你再修改。</p>
+<p><b>手動格式：</b>每一幕用「---」分隔。第一行寫「章名｜標題」，第二行寫「景：」加上 海、島、山、城、地圖、年表、勢力 其中之一，其餘每行是一句旁白。地圖、年表、勢力的每行用「｜」分成兩段（年表最後一筆會被標成現在）。最上方寫書名與副標。可另加「調：夜／黃昏／黎明／血色」與「天：晴／霧／雪／雨」；沒寫的話，程式會依文字內容自動判斷。</p>
+<textarea id="src" spellcheck="false" aria-label="設定文字"></textarea>
+<div id="msg"></div>
+<div class="row"><button class="b ai" id="auto" hidden>AI 自動整理</button><button class="b" id="apply">套用並重播</button><button class="b" id="reset">還原示範</button><button class="b" id="close">關閉</button></div>
+</aside>
+<script>
+{
+const DEMO=`書名：雲蝕紀元
+副標：第一部・沉鐘之後
+---
+序｜霧海之初
+景：海
+調：黎明
+天：霧
+在最初，世界只有海，與海上無盡的霧。
+天穹懸著七口看不見的鐘。
+每當鐘聲響起，便有一座島從霧中升起。
+---
+第一紀｜鐘鳴之年
+景：島
+人們在浮島上築城，以鐘聲計算年歲。
+能聽見鐘聲的人，被稱為「聆者」。
+他們替島嶼辨認航道，也替人們決定何時播種、何時遠行。
+---
+第二紀｜沉默
+景：山
+調：血色
+天：雨
+直到某一年，第七口鐘不再響了。
+島嶼一座接一座地沉入雲海，舊日的航道被霧吞沒。
+沒有人知道，鐘為什麼沉默。
+---
+三方｜沉默之後
+景：勢力
+守鐘院｜聆者的後裔，相信只要找回第七口鐘的鐘舌，世界就能重新被聽見。
+霧航者｜在沉島之間穿行的商人與盜匪，只相信羅盤與自己的耳朵。
+沉島遺民｜失去家園的人們，在下沉的島上點燈，等待一場不會來的救援。
+---
+群島｜如今的世界
+景：地圖
+白塔島｜守鐘院所在，最後一口仍會鳴響的鐘
+灰港｜霧航者的黑市與船塢
+燈嶼｜遺民聚居之地，夜裡燈火通明
+裂鐘海｜第七口鐘最後被聽見的地方
+---
+紀年｜從鐘鳴到沉默
+景：年表
+鐘鳴元年｜第一座島升起
+鐘鳴 812 年｜守鐘院建立
+沉默元年｜第七口鐘停止鳴響
+沉默 140 年｜灰港成為霧航者據點
+沉默 300 年｜故事開始
+---
+如今｜第一章之前
+景：島
+調：黃昏
+天：雪
+這是沉默之後的第三百年。
+一個聽不見任何鐘聲的少女，
+在裂鐘海的浪尖上，撿到了一枚仍在發燙的鐘舌。`;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let K='epic-intro-src',src=DEMO;
+try{src=localStorage.getItem(K)||DEMO}catch(e){}
+function parse(t){
+ const parts=t.replace(/\r/g,'').split(/\n-{3,}\n/);const head=parts.shift().split('\n');
+ const meta={title:'未命名',sub:''};
+ head.forEach(l=>{const m=l.match(/^(書名|副標)[:：](.*)$/);if(m)meta[m[1]=='書名'?'title':'sub']=m[2].trim()});
+ const scenes=parts.map(p=>{const ls=p.split('\n').map(s=>s.trim()).filter(Boolean);
+  const [kick,title]=(ls.shift()||'').split('｜');const o={};
+  while(ls[0]&&/^(景|調|天)[:：]/.test(ls[0])){const l=ls.shift();o[l[0]]=l.slice(2).trim()}
+  const sc={kick:(kick||'').trim(),title:(title||kick||'').trim(),lines:ls};
+  const g=infer(sc);sc.kind=KINDS.includes(o['景'])?o['景']:g.kind;sc.tone=TONES[o['調']]?o['調']:g.tone;sc.wx=WX.includes(o['天'])?o['天']:g.wx;sc.auto=!o['景'];
+  return sc}).filter(s=>s.title);
+ return{meta,scenes}
+}
+const KINDS=['海','島','山','城','地圖','年表','勢力'],WX=['晴','霧','雪','雨'];
+const TONES={'夜':['#18203a','#eef1f8'],'黃昏':['#3d2433','#f3c69c'],'黎明':['#2c3b5c','#f2f5fb'],'血色':['#3b1418','#e8826e']};
+function infer(sc){const all=sc.kick+sc.title+sc.lines.join(''),body=sc.lines;const n=re=>(all.match(re)||[]).length;let kind;
+ if(body.length&&body.every(l=>l.includes('｜'))){kind=body.every(l=>/[0-9０-９]|元年|年|紀/.test(l.split('｜')[0]))?'年表':/地|圖|島|洲|陸|域|疆|群/.test(sc.title+sc.kick)?'地圖':'勢力'}
+ else{const sc4={'海':n(/海|浪|潮|船|港|航|深淵/g),'島':n(/島|浮|空|雲|天|翼|龍/g),'山':n(/山|峰|谷|森|林|嶺|荒|原|沉默|墜/g),'城':n(/城|都|王|宮|街|國|朝|塔/g)};
+  kind=Object.keys(sc4).sort((a,b)=>sc4[b]-sc4[a])[0];if(!sc4[kind])kind='海'}
+ const tone=n(/血|戰|火|焚|殺|亡|災|裂/g)>1?'血色':/黃昏|夕|落日|終焉|餘暉/.test(all)?'黃昏':/黎明|晨|曙|誕生|升起|開始/.test(all)?'黎明':'夜';
+ const wx=/雪|冰|寒|凍/.test(all)?'雪':/雨|淚|風暴|雷/.test(all)?'雨':/霧|迷|朦/.test(all)?'霧':'晴';
+ return{kind,tone,wx}}
+function weather(w,id){const r=rng(id*53+5);let s=`<svg class="wx ${w=='雪'?'snow':w=='雨'?'rain':'fog'}" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">`;
+ if(w=='雪')for(let i=0;i<90;i++)s+=`<circle cx="${(r()*1600).toFixed(0)}" cy="0" r="${(1+r()*2.6).toFixed(1)}" fill="#fff" opacity="${(.3+r()*.6).toFixed(2)}" style="animation-duration:${(8+r()*10).toFixed(1)}s;animation-delay:-${(r()*18).toFixed(1)}s"/>`;
+ else if(w=='雨')for(let i=0;i<120;i++){const x=r()*1700;s+=`<line x1="${x.toFixed(0)}" y1="0" x2="${(x-14).toFixed(0)}" y2="60" stroke="#c7d0e6" stroke-opacity="${(.15+r()*.3).toFixed(2)}" style="animation-duration:${(.7+r()*.6).toFixed(2)}s;animation-delay:-${(r()*1.3).toFixed(2)}s"/>`}
+ else if(w=='霧')for(let i=0;i<5;i++)s+=`<ellipse cx="${(r()*1400).toFixed(0)}" cy="${(380+r()*420).toFixed(0)}" rx="${(400+r()*300).toFixed(0)}" ry="60" fill="#aab3cc" opacity=".16" filter="url(#c${id})" style="animation-delay:-${(r()*20).toFixed(1)}s"/>`;
+ else return '';return s+'</svg>'}
+// seeded noise for the ink landscapes
+function rng(s){return()=>{s=(s*16807)%2147483647;return s/2147483647}}
+function ridge(r,y,amp,step,W){let d=`M0 900 L0 ${y}`;let v=y;for(let x=0;x<=W;x+=step){v+= (r()-.5)*amp;v=Math.max(y-amp*2,Math.min(y+amp,v));d+=` L${x} ${v.toFixed(1)}`}return d+` L${W} 900Z`}
+function defs(id){return`<defs>
+<linearGradient id="f${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4566"/><stop offset="1" stop-color="#0b1020" stop-opacity="0"/></linearGradient>
+<linearGradient id="m${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2540"/><stop offset="1" stop-color="#05070e"/></linearGradient>
+<radialGradient id="g${id}"><stop offset="0" style="stop-color:var(--glow,#e9ecf4)" stop-opacity=".95"/><stop offset=".55" style="stop-color:var(--glow,#b9c2da)" stop-opacity=".3"/><stop offset="1" style="stop-color:var(--glow,#b9c2da)" stop-opacity="0"/></radialGradient>
+<filter id="b${id}"><feGaussianBlur stdDeviation="6"/></filter><filter id="c${id}"><feGaussianBlur stdDeviation="18"/></filter></defs>`}
+function mist(id,y){return`<ellipse cx="800" cy="${y}" rx="900" ry="70" fill="#8d98b8" opacity=".12" filter="url(#c${id})"/>`}
+function rock(x,y,w,id,r){const h=w*(.7+r()*.4);let top=`M${x-w/2} ${y}`;for(let i=1;i<=6;i++)top+=` L${x-w/2+w*i/6} ${y-(r()*w*.08)}`;
+ return`<g><path d="${top} L${x+w*.18} ${y+h*.55} L${x+w*.04} ${y+h} L${x-w*.12} ${y+h*.6}Z" fill="url(#m${id})"/><path d="${top} L${x+w/2} ${y+4} L${x-w/2} ${y+4}Z" fill="#aab3cc" opacity=".35"/></g>`}
+function bg(kind,id){
+ const r=rng(id*977+13),W=1600;let s=`<svg class="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${defs(id)}`;
+ const moon=(x,y,R)=>`<circle cx="${x}" cy="${y}" r="${R*2.4}" fill="url(#g${id})"/><circle cx="${x}" cy="${y}" r="${R}" style="fill:var(--glow,#eef1f8)" opacity=".9"/>`;
+ if(kind=='海'||kind=='年表'){s+=moon(1120,230,70);
+  for(let i=0;i<46;i++){const y=520+i*9+i*i*.18,x=r()*W,w=60+r()*260;s+=`<rect x="${x}" y="${y}" width="${w}" height="1.6" fill="#c7cfe4" opacity="${(.08+r()*.3*(1-i/60)).toFixed(2)}"/>`}
+  s+=`<path d="M940 520 L1300 520 L1180 900 L1060 900Z" fill="#dfe5f3" opacity=".06" filter="url(#b${id})"/>`+mist(id,520)}
+ else if(kind=='山'){s+=moon(420,210,52);
+  [[420,140,'#2b3452',.55,6],[540,120,'#1a2139',.75,3],[660,110,'#0d1222',1,0]].forEach(([y,a,c,o,bl],i)=>{s+=`<path d="${ridge(r,y,a,40,W)}" fill="${c}" opacity="${o}" ${bl?`filter="url(#b${id})"`:''}/>`;if(i<2)s+=mist(id,y+60)});
+  for(let i=0;i<5;i++){s+=rock(200+r()*1200,330+r()*120,50+r()*50,id,r)}}
+ else if(kind=='島'||kind=='勢力'){s+=moon(kind=='島'?1180:800,200,60);
+  s+=`<path d="${ridge(r,700,60,60,W)}" fill="#141a30" opacity=".8" filter="url(#b${id})"/>`+mist(id,650);
+  const xs=kind=='島'?[[420,380,260],[1000,300,160],[1300,460,120],[700,240,90],[180,250,70]]:[[300,200,130],[800,150,170],[1300,220,120]];
+  xs.forEach(([x,y,w])=>{s+=rock(x,y,w,id,r);if(w>110){for(let k=0;k<4;k++){const bx=x-w*.28+k*w*.15,bh=12+r()*36;s+=`<rect x="${bx}" y="${y-bh}" width="${w*.08}" height="${bh}" fill="#0b1020"/>`}
+   s+=`<path d="M${x+w*.2} ${y} L${x+w*.2} ${y-70} L${x+w*.17} ${y-70} L${x+w*.215} ${y-92} L${x+w*.26} ${y-70} L${x+w*.23} ${y-70} L${x+w*.23} ${y}Z" fill="#0b1020"/><circle cx="${x+w*.215}" cy="${y-60}" r="4" fill="#c8352a"/>`}});
+  s+=mist(id,520)}
+ else if(kind=='城'){s+=moon(800,260,80);for(let x=0;x<W;x+=30+r()*40){const h=60+r()*200;s+=`<rect x="${x}" y="${700-h}" width="${22+r()*30}" height="${h+200}" fill="#0d1222"/>`}s+=mist(id,700)}
+ return s+'</svg>'
+}
+function chars(t,start){let i=0;return[...t].map(c=>`<span class="ch" style="animation-delay:${(start+i++*.045).toFixed(2)}s">${esc(c)}</span>`).join('')}
+const SPOTS=[[330,250],[700,170],[1020,300],[1300,180],[560,420],[1180,470],[880,520],[260,470]];
+function mapSvg(items,id){const r=rng(id*31+7);let s=`<svg class="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${defs(id)}`;
+ for(let i=0;i<40;i++)s+=`<path d="M0 ${i*24} Q800 ${i*24+(r()-.5)*30} 1600 ${i*24}" stroke="#8d98b8" stroke-opacity=".06" fill="none"/>`;
+ const pts=items.map((_,i)=>SPOTS[i%SPOTS.length]);
+ s+=`<path class="route" d="M${pts.map(p=>p.join(' ')).join(' L')}" stroke="#c8352a" stroke-width="2" fill="none" opacity=".8"/>`;
+ pts.forEach(([x,y],i)=>{let d='';for(let a=0;a<12;a++){const t=a/12*Math.PI*2,R=34+r()*30;d+=(a?'L':'M')+(x+Math.cos(t)*R*1.5).toFixed(0)+' '+(y+Math.sin(t)*R*.8).toFixed(0)}
+  s+=`<path d="${d}Z" fill="#26304e" stroke="#9aa3b8" stroke-opacity=".5"/><circle cx="${x}" cy="${y}" r="5" fill="#e6e8ee"/>`});
+ s+=`</svg><svg class="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">`;
+ items.forEach((it,i)=>{const [x,y]=pts[i];s+=`<g class="mlab" style="animation-delay:${1.2+i*1.3}s"><text x="${x}" y="${y+72}" text-anchor="middle" fill="#e6e8ee" font-size="30" font-weight="900" font-family="Noto Serif TC,serif" style="paint-order:stroke" stroke="#0b1020" stroke-width="6">${esc(it[0])}</text></g>`});
+ return s+'</svg>'}
+function sceneHtml(sc,i){
+ const pairs=sc.lines.map(l=>{const [a,...b]=l.split('｜');return[a.trim(),b.join('｜').trim()]});
+ const kick=`<div class="kick"><span class="seal">${esc((sc.kick||'・')[0])}</span>${esc(sc.kick)}</div>`;
+ const h=`<h2>${chars(sc.title,.4)}</h2>`;let body='',back='',cls='';
+ if(sc.kind=='勢力'){back=bg('勢力',i+1);body=`<div class="cards">${pairs.map((p,k)=>`<div class="card" style="animation-delay:${1.4+k*1.1}s"><b><span class="seal">${esc(p[0][0]||'')}</span>${esc(p[0])}</b><p>${esc(p[1])}</p></div>`).join('')}</div>`}
+ else if(sc.kind=='年表'){back=bg('年表',i+1);body=`<div class="tl">${pairs.map((p,k)=>`<div class="ev${k==pairs.length-1?' hot':''}" style="animation-delay:${1.2+k*.9}s"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join('')}</div>`}
+ else if(sc.kind=='地圖'){cls='map';back=mapSvg(pairs,i+1);body=pairs.map((p,k)=>`<p class="line">${chars(p[0]+'：'+p[1],1.2+k*1.3)}</p>`).join('')}
+ else{back=bg(sc.kind,i+1);let t=1.2;body=sc.lines.map(l=>{const o=`<p class="line">${chars(l,t)}</p>`;t+=l.length*.045+.9;return o}).join('')}
+ const t=TONES[sc.tone]||TONES['夜'];return`<section class="scene ${cls}" style="--sky:${t[0]};--glow:${t[1]}"><div class="sky"></div>${back}${weather(sc.wx,i+1)}<div class="veil"></div><div class="txt">${kick}${h}${body}</div></section>`}
+function dur(sc){if(sc.end)return 9000;const n=sc.lines.join('').length;return Math.max(7000,2600+n*95+sc.lines.length*900)}
+let data,cur=0,timer=null,playing=true;
+function build(){data=parse(src);data.scenes.push({end:true,lines:[]});
+ $('#gTitle').textContent=data.meta.title;
+ $('#stage').innerHTML=data.scenes.map((sc,i)=>sc.end?`<section class="scene end"><div class="sky"></div>${bg('海',99)}<div class="veil"></div><div class="txt"><h2>${chars(data.meta.title,.6)}</h2><div class="sub">${esc(data.meta.sub)}</div><span class="seal">${esc(data.meta.title[0]||'')}</span></div></section>`:sceneHtml(sc,i)).join('');
+ $('#dots').innerHTML=data.scenes.map((sc,i)=>`<button class="dot" data-i="${i}" aria-label="第 ${i+1} 幕${sc.end?'：書名':'：'+esc(sc.title)}"></button>`).join('');}
+function show(i){const S=document.querySelectorAll('.scene');cur=(i+S.length)%S.length;
+ S.forEach((s,k)=>{s.classList.toggle('on',k==cur);if(k==cur){s.querySelectorAll('.bg,.ch,.card,.ev,.mlab,.route').forEach(e=>{e.style.animationName='none';void e.offsetWidth;e.style.animationName=''})}});
+ document.querySelectorAll('.dot').forEach((d,k)=>d.classList.toggle('cur',k==cur));
+ clearTimeout(timer);if(playing&&cur<S.length-1)timer=setTimeout(()=>show(cur+1),dur(data.scenes[cur]))}
+function setPlay(p){playing=p;$('#play').textContent=p?'❚❚':'▶';$('#play').setAttribute('aria-label',p?'暫停':'播放');if(p)show(cur);else clearTimeout(timer)}
+build();
+$('#go').onclick=()=>{$('#gate').style.display='none';show(0)};
+$('#prev').onclick=()=>show(cur-1);$('#next').onclick=()=>show(cur+1);
+$('#play').onclick=()=>setPlay(!playing);
+$('#dots').onclick=e=>{const d=e.target.closest('.dot');if(d)show(+d.dataset.i)};
+$('#full').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+const ed=$('#ed');
+$('#edit').onclick=()=>{$('#src').value=src;$('#msg').textContent='';ed.classList.add('open');setPlay(false);$('#src').focus()};
+$('#close').onclick=()=>ed.classList.remove('open');
+$('#apply').onclick=()=>{const t=$('#src').value;const p=parse(t);if(!p.scenes.length){$('#msg').textContent='沒有讀到任何一幕，請確認有用「---」分隔，且每幕第一行有標題。';return}
+ src=t;try{localStorage.setItem(K,t)}catch(e){}build();ed.classList.remove('open');$('#gate').style.display='none';playing=true;$('#play').textContent='❚❚';show(0)};
+$('#reset').onclick=()=>{$('#src').value=DEMO;$('#msg').textContent='已換回示範內容，按「套用並重播」生效。'};
+let sample=null;
+(async()=>{try{sample=await window.claude?.use?.('sample')}catch(e){}if(sample)$('#auto').hidden=false})();
+function toText(j){const L=[`書名：${j.title||'未命名'}`,`副標：${j.subtitle||''}`];
+ (j.scenes||[]).forEach(s=>{L.push('---',`${s.label||''}｜${s.title||''}`);if(KINDS.includes(s.scene))L.push('景：'+s.scene);if(TONES[s.tone])L.push('調：'+s.tone);if(WX.includes(s.weather))L.push('天：'+s.weather);
+  (s.lines||[]).forEach(l=>L.push(String(l).replace(/\n/g,' ')))});return L.join('\n')}
+$('#auto').onclick=async()=>{const raw=$('#src').value.trim();if(raw.length<20){$('#msg').textContent='先把設定稿貼進上面的框裡。';return}
+ const btn=$('#auto');btn.disabled=true;$('#msg').textContent='AI 正在讀你的設定稿並分幕……';
+ const prompt=`你是奇幻／科幻小說的序幕導演。請把下面這份小說設定稿，改寫成一段電影序章式的世界觀介紹，6 到 9 幕，用繁體中文。
+規則：
+- 依時間或因果順序：起源→重要紀元或事件→勢力→地理→年表→「故事開始的此刻」。設定稿沒有的部分就省略，不要捏造新設定、新名詞。
+- 敘事幕的 lines 是旁白，每句 30 字以內，每幕 2 到 4 句，莊重、有畫面感，保留原作專有名詞與「」『』的用法。
+- 勢力幕：lines 每行「名稱｜一句描述」，最多 4 行。地圖幕：每行「地名｜一句描述」，最多 6 行。年表幕：每行「年份｜事件」，最多 6 行，最後一行是故事開始的時間點。
+- scene 從 海、島、山、城、地圖、年表、勢力 選一個最符合畫面的；tone 從 夜、黃昏、黎明、血色 選；weather 從 晴、霧、雪、雨 選。
+- label 是 2 到 4 字的章節標記，例如「序」「第一紀」。
+只回傳 JSON，格式：{"title":"書名","subtitle":"副標","scenes":[{"label":"","title":"","scene":"","tone":"","weather":"","lines":[""]}]}
+
+設定稿：
+${raw}`;
+ try{const j=await sample.json(prompt,{modelTier:'complex'});const t=toText(j);if(!parse(t).scenes.length)throw{message:'回傳內容沒有任何一幕'};$('#src').value=t;$('#msg').textContent='整理好了。可以先看一下、改一改，再按「套用並重播」。'}
+ catch(e){$('#msg').textContent=e&&e.code=='rate_limited'?'AI 暫時忙碌，請過一會再試。':e&&e.code=='not_granted'?'這個檢視方式不能使用 AI，請改用手動格式。':'AI 整理失敗：'+((e&&e.message)||'未知錯誤')}
+ finally{btn.disabled=false}};
+document.addEventListener('keydown',e=>{if(ed.classList.contains('open')||e.target.tagName=='TEXTAREA')return;
+ if(e.key=='ArrowRight')show(cur+1);else if(e.key=='ArrowLeft')show(cur-1);else if(e.key==' '){e.preventDefault();if($('#gate').style.display=='none')setPlay(!playing);else $('#go').click()}});
+}
+</script>
+</body>
+</html>
