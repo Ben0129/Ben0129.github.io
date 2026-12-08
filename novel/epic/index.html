@@ -93,21 +93,6 @@ h2{margin:0 0 18px;font-size:clamp(32px,5.2vw,52px);line-height:1.1;font-weight:
  .ch,.card,.ev,.mlab{opacity:1}
 }
 </style>
-<style>
-/* 雙螢幕展開轉場（Chrome、Edge、Safari 18.2+；其他瀏覽器直接換頁） */
-@view-transition{navigation:auto}
-::view-transition-group(root),::view-transition-group(duo-right){animation-duration:1s}
-::view-transition-old(root),::view-transition-new(root),::view-transition-old(duo-right){mix-blend-mode:normal;animation-duration:1s;animation-timing-function:cubic-bezier(.65,0,.25,1);animation-fill-mode:both}
-::view-transition-group(duo-right){animation:none;z-index:3}
-::view-transition-old(root){z-index:2;clip-path:inset(0 50% 0 0);transform-origin:0 50%;animation-name:duo-left}
-::view-transition-old(duo-right){transform-origin:100% 50%;animation-name:duo-right}
-::view-transition-new(root){z-index:1;animation-name:duo-reveal}
-@keyframes duo-left{0%{transform:perspective(1600px) rotateY(0);filter:brightness(1)}15%{transform:perspective(1600px) rotateY(0) scale(.985)}100%{transform:perspective(1600px) rotateY(-82deg);filter:brightness(.45)}}
-@keyframes duo-right{0%{transform:perspective(1600px) rotateY(0);filter:brightness(1)}15%{transform:perspective(1600px) rotateY(0) scale(.985)}100%{transform:perspective(1600px) rotateY(82deg);filter:brightness(.45)}}
-@keyframes duo-reveal{0%{transform:scale(.9);filter:brightness(.35) blur(2px)}35%{filter:brightness(.5) blur(1px)}100%{transform:none;filter:none}}
-@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root),::view-transition-old(duo-right){animation:none}}
-</style>
-<script src="../../pageturn.js" defer></script>
 </head>
 <body>
 <div id="gate"><div>
