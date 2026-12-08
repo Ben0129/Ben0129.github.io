@@ -38,3 +38,12 @@ section{padding:72px 0}
 footer{padding:36px 0 48px;font-size:14px;color:#6b7183;border-top:1px solid var(--line)}
 .dark footer{border-color:rgba(154,163,184,.18);color:var(--mist)}
 @media (max-width:560px){.top nav{gap:12px;font-size:14px}.brand span.name{display:none}section{padding:52px 0}}
+/* 翻頁特效：跨頁 View Transitions（Chrome、Edge、Safari 18.2+；其他瀏覽器直接換頁） */
+@view-transition{navigation:auto}
+::view-transition-image-pair(root){isolation:auto;perspective:2000px}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation-duration:.85s;animation-timing-function:cubic-bezier(.45,.05,.25,1);animation-fill-mode:both}
+::view-transition-old(root){z-index:2;transform-origin:left center;animation-name:page-turn-out;box-shadow:0 0 40px rgba(0,0,0,.35)}
+::view-transition-new(root){z-index:1;animation-name:page-turn-in}
+@keyframes page-turn-out{0%{transform:rotateY(0);filter:brightness(1)}60%{filter:brightness(.75)}100%{transform:rotateY(-100deg);filter:brightness(.5);opacity:.9}}
+@keyframes page-turn-in{0%{transform:scale(.96);filter:brightness(.7)}100%{transform:none;filter:brightness(1)}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}

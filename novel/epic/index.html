@@ -93,6 +93,17 @@ h2{margin:0 0 18px;font-size:clamp(32px,5.2vw,52px);line-height:1.1;font-weight:
  .ch,.card,.ev,.mlab{opacity:1}
 }
 </style>
+<style>
+/* 翻頁特效：跨頁 View Transitions（Chrome、Edge、Safari 18.2+；其他瀏覽器直接換頁） */
+@view-transition{navigation:auto}
+::view-transition-image-pair(root){isolation:auto;perspective:2000px}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation-duration:.85s;animation-timing-function:cubic-bezier(.45,.05,.25,1);animation-fill-mode:both}
+::view-transition-old(root){z-index:2;transform-origin:left center;animation-name:page-turn-out;box-shadow:0 0 40px rgba(0,0,0,.35)}
+::view-transition-new(root){z-index:1;animation-name:page-turn-in}
+@keyframes page-turn-out{0%{transform:rotateY(0);filter:brightness(1)}60%{filter:brightness(.75)}100%{transform:rotateY(-100deg);filter:brightness(.5);opacity:.9}}
+@keyframes page-turn-in{0%{transform:scale(.96);filter:brightness(.7)}100%{transform:none;filter:brightness(1)}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+</style>
 </head>
 <body>
 <div id="gate"><div>
